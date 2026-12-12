@@ -1,0 +1,564 @@
+{
+  "version": 1,
+  "author": "Smart Foot Bath",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "pico",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd",
+      "top": -202,
+      "left": -238,
+      "attrs": {
+        "pins": "i2c",
+        "background": "blue",
+        "color": "white"
+      }
+    },
+    {
+      "type": "chip-water-model",
+      "id": "water",
+      "top": -188,
+      "left": 157,
+      "attrs": {
+        "ambient": "24",
+        "sensorFault": "0"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": -196,
+      "left": 319,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "heated",
+      "top": -110,
+      "left": 388,
+      "attrs": {
+        "color": "red",
+        "label": "HEAT"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "limit",
+      "top": -58,
+      "left": 358,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "encL",
+      "top": 31,
+      "left": -246,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "encR",
+      "top": 31,
+      "left": -126,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "rec",
+      "top": 137,
+      "left": -246,
+      "attrs": {
+        "color": "red",
+        "label": "REC",
+        "key": "R",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "play",
+      "top": 137,
+      "left": -126,
+      "attrs": {
+        "color": "green",
+        "label": "PLAY",
+        "key": "P",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "less",
+      "top": 214,
+      "left": -246,
+      "attrs": {
+        "color": "blue",
+        "label": "TEMP -",
+        "key": "J",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "more",
+      "top": 214,
+      "left": -126,
+      "attrs": {
+        "color": "yellow",
+        "label": "TEMP +",
+        "key": "K",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-a4988",
+      "id": "drvL",
+      "top": 44,
+      "left": 155,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "motorL",
+      "top": 15,
+      "left": 259,
+      "attrs": {
+        "size": "17"
+      }
+    },
+    {
+      "type": "wokwi-a4988",
+      "id": "drvR",
+      "top": 234,
+      "left": 155,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "motorR",
+      "top": 205,
+      "left": 259,
+      "attrs": {
+        "size": "17"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "title",
+      "top": -237,
+      "left": -245,
+      "attrs": {
+        "text": "SMART FOOT BATH / ESP32"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "enc_label_l",
+      "top": 7,
+      "left": -245,
+      "attrs": {
+        "text": "LEFT INPUT"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "enc_label_r",
+      "top": 7,
+      "left": -125,
+      "attrs": {
+        "text": "RIGHT INPUT"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "motor_label_l",
+      "top": -8,
+      "left": 259,
+      "attrs": {
+        "text": "LEFT WHEEL"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "motor_label_r",
+      "top": 181,
+      "left": 259,
+      "attrs": {
+        "text": "RIGHT WHEEL"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "instructions",
+      "top": 278,
+      "left": -245,
+      "attrs": {
+        "text": "REC → Turn wheels → REC\nSame origin → PLAY"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "$serialMonitor:RX",
+      "pico:TX0",
+      "",
+      []
+    ],
+    [
+      "$serialMonitor:TX",
+      "pico:RX0",
+      "",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "pico:VIN",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pico:D21",
+      "lcd:SDA",
+      "green",
+      []
+    ],
+    [
+      "pico:D22",
+      "lcd:SCL",
+      "blue",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "water:SDA",
+      "green",
+      [
+        "h-14",
+        "v-59",
+        "*",
+        "v-66",
+        "h10"
+      ]
+    ],
+    [
+      "lcd:SCL",
+      "water:SCL",
+      "blue",
+      [
+        "h-22",
+        "v-75",
+        "*",
+        "v-74",
+        "h18"
+      ]
+    ],
+    [
+      "water:VCC",
+      "pico:3V3",
+      "red",
+      []
+    ],
+    [
+      "water:GND",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pico:D23",
+      "relay:IN",
+      "orange",
+      []
+    ],
+    [
+      "relay:VCC",
+      "pico:VIN",
+      "red",
+      []
+    ],
+    [
+      "relay:GND",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "relay:NO",
+      "pico:VIN",
+      "red",
+      []
+    ],
+    [
+      "relay:COM",
+      "water:HEAT",
+      "orange",
+      []
+    ],
+    [
+      "relay:COM",
+      "heated:A",
+      "orange",
+      []
+    ],
+    [
+      "heated:C",
+      "limit:1",
+      "black",
+      []
+    ],
+    [
+      "limit:2",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "encL:CLK",
+      "pico:D19",
+      "purple",
+      []
+    ],
+    [
+      "encL:DT",
+      "pico:D18",
+      "purple",
+      []
+    ],
+    [
+      "encL:VCC",
+      "pico:3V3",
+      "red",
+      []
+    ],
+    [
+      "encL:GND",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "encR:CLK",
+      "pico:D17",
+      "cyan",
+      []
+    ],
+    [
+      "encR:DT",
+      "pico:D16",
+      "cyan",
+      []
+    ],
+    [
+      "encR:VCC",
+      "pico:3V3",
+      "red",
+      []
+    ],
+    [
+      "encR:GND",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rec:1.r",
+      "pico:D32",
+      "red",
+      []
+    ],
+    [
+      "rec:2.r",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "play:1.r",
+      "pico:D33",
+      "green",
+      []
+    ],
+    [
+      "play:2.r",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "less:1.r",
+      "pico:D4",
+      "blue",
+      []
+    ],
+    [
+      "less:2.r",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "more:1.r",
+      "pico:D5",
+      "gold",
+      []
+    ],
+    [
+      "more:2.r",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "drvL:STEP",
+      "pico:D25",
+      "magenta",
+      []
+    ],
+    [
+      "drvL:DIR",
+      "pico:D26",
+      "purple",
+      []
+    ],
+    [
+      "drvL:ENABLE",
+      "pico:D27",
+      "orange",
+      []
+    ],
+    [
+      "drvL:RESET",
+      "drvL:SLEEP",
+      "red",
+      []
+    ],
+    [
+      "drvL:VDD",
+      "pico:3V3",
+      "red",
+      []
+    ],
+    [
+      "drvL:GND.1",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "drvL:GND.2",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "drvL:1B",
+      "motorL:B-",
+      "blue",
+      []
+    ],
+    [
+      "drvL:1A",
+      "motorL:B+",
+      "green",
+      []
+    ],
+    [
+      "drvL:2A",
+      "motorL:A+",
+      "orange",
+      []
+    ],
+    [
+      "drvL:2B",
+      "motorL:A-",
+      "pink",
+      []
+    ],
+    [
+      "drvR:STEP",
+      "pico:D14",
+      "magenta",
+      []
+    ],
+    [
+      "drvR:DIR",
+      "pico:D13",
+      "purple",
+      []
+    ],
+    [
+      "drvR:ENABLE",
+      "pico:D27",
+      "orange",
+      []
+    ],
+    [
+      "drvR:RESET",
+      "drvR:SLEEP",
+      "red",
+      []
+    ],
+    [
+      "drvR:VDD",
+      "pico:3V3",
+      "red",
+      []
+    ],
+    [
+      "drvR:GND.1",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "drvR:GND.2",
+      "pico:GND.1",
+      "black",
+      []
+    ],
+    [
+      "drvR:1B",
+      "motorR:B-",
+      "blue",
+      []
+    ],
+    [
+      "drvR:1A",
+      "motorR:B+",
+      "green",
+      []
+    ],
+    [
+      "drvR:2A",
+      "motorR:A+",
+      "orange",
+      []
+    ],
+    [
+      "drvR:2B",
+      "motorR:A-",
+      "pink",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "auto",
+    "newline": "lf"
+  },
+  "dependencies": {}
+}

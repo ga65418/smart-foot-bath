@@ -1,0 +1,30 @@
+{
+  "name": "Water Model",
+  "author": "Smart Foot Bath",
+  "pins": [
+    "VCC",
+    "GND",
+    "HEAT",
+    "SCL",
+    "SDA",
+    ""
+  ],
+  "controls": [
+    {
+      "id": "ambient",
+      "label": "Ambient temperature (C)",
+      "type": "range",
+      "min": 10,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "id": "sensorFault",
+      "label": "Sensor disconnected (0/1)",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    }
+  ]
+}

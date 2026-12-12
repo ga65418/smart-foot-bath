@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>洗脚桶 · 手机看板</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🛁</text></svg>">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#060b14; --card:#0e1728; --line:#1b2a44; --text:#e8eef8; --muted:#7f90a8;
+    --accent:#2dd4bf; --warm:#fb923c; --bad:#f87171; --blue:#60a5fa; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(900px 480px at 50% -8%,#13263c 0%,#081120 46%,#04070d 100%);
+    color:var(--text); min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif;
+    font-variant-numeric:tabular-nums;
+    padding:calc(env(safe-area-inset-top) + 10px) 0 calc(env(safe-area-inset-bottom) + 20px);
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 10px}
+  .brand{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .brand b{font-size:17px;letter-spacing:.5px}
+  .brand span{font-size:12px;color:var(--muted)}
+  .pill{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);
+        background:#0c1524;border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+  .dot{width:8px;height:8px;border-radius:50%;background:#475569;transition:background .3s}
+  .dot.live{background:var(--accent);animation:pulse 1.8s infinite}
+  .dot.stale{background:var(--warm)}
+  .dot.sim{background:var(--violet);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.45)}70%{box-shadow:0 0 0 7px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+
+  .modes{display:flex;gap:4px;background:#0a1322;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+  .modes button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;
+                padding:9px 0;border-radius:10px;cursor:pointer;transition:.18s}
+  .modes button.on{background:linear-gradient(180deg,#123243,#0d2532);color:#5eead4;box-shadow:inset 0 0 0 1px rgba(45,212,191,.32)}
+
+  .card{background:linear-gradient(180deg,#0f1a2c 0%,#0b1424 100%);border:1px solid var(--line);border-radius:20px;
+        padding:16px;margin-bottom:12px;box-shadow:0 10px 26px rgba(0,0,0,.32)}
+
+  .label{font-size:12.5px;color:var(--muted);letter-spacing:.6px}
+  .mode{font-size:11.5px;font-weight:700;letter-spacing:.8px;padding:4px 10px;border-radius:999px;
+        background:#1a2740;color:#9fb2cc;border:1px solid #24344f}
+  .mode[data-m="READY"]{background:rgba(96,165,250,.14);color:#93c5fd;border-color:rgba(96,165,250,.35)}
+  .mode[data-m="REC"]{background:rgba(248,113,113,.16);color:#fca5a5;border-color:rgba(248,113,113,.38)}
+  .mode[data-m="PLAY"]{background:rgba(45,212,191,.15);color:#5eead4;border-color:rgba(45,212,191,.36)}
+  .mode[data-m="DONE"]{background:rgba(167,139,250,.16);color:#c4b5fd;border-color:rgba(167,139,250,.38)}
+  .mode[data-m="STOP"]{background:rgba(251,146,60,.16);color:#fdba74;border-color:rgba(251,146,60,.38)}
+  .mode[data-m="FULL"]{background:rgba(248,113,113,.1);color:#fda4af;border-color:rgba(248,113,113,.3)}
+
+  .temp-line{display:flex;align-items:flex-start;gap:6px;margin:6px 0 2px}
+  .temp{font-size:64px;line-height:1;font-weight:700;letter-spacing:-2px;
+        background:linear-gradient(180deg,#ffffff,#9fd8d3 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .temp.bad{background:linear-gradient(180deg,#fecaca,#f87171);-webkit-background-clip:text;background-clip:text}
+  .deg{font-size:20px;color:var(--muted);margin-top:10px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+  .chip{font-size:12px;padding:5px 10px;border-radius:9px;background:#0b1626;border:1px solid var(--line);color:#a8b8cd}
+  .chip b{color:var(--text);font-weight:600}
+  .heat{display:inline-flex;align-items:center;gap:6px}
+  .heat .lamp{width:7px;height:7px;border-radius:50%;background:#3b4a61}
+  .heat.on{border-color:rgba(251,146,60,.45);background:rgba(251,146,60,.12);color:#fdba74}
+  .heat.on .lamp{background:var(--warm);box-shadow:0 0 8px 2px rgba(251,146,60,.55);animation:pulse 2.4s infinite}
+  .trend{display:block;width:100%;height:58px;margin-top:2px}
+
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .head{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .head b{color:var(--text);font-weight:600}
+  .bar{position:relative;height:8px;border-radius:99px;background:#101d31;overflow:hidden;border:1px solid #16233a}
+  .bar i{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:99px;
+         background:linear-gradient(90deg,#2dd4bf,#38bdf8);transition:width .35s ease}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .grid4 div{background:#0a1423;border:1px solid #14213a;border-radius:13px;padding:9px 6px;text-align:center}
+  .grid4 em{display:block;font-style:normal;font-size:16px;font-weight:600;letter-spacing:-.3px}
+  .grid4 small{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;letter-spacing:.3px}
+
+  .map-card{padding-bottom:8px}
+  #map{display:block;width:100%;height:214px}
+  .hint{font-size:11px;color:#566a85}
+
+  /* ---------------- 仿真面板 ---------------- */
+  .lcd{position:relative;background:#07203a;border:1px solid #155a86;border-radius:12px;padding:11px 14px;
+       box-shadow:inset 0 0 24px rgba(56,189,248,.13),0 0 0 1px rgba(8,20,34,.6);overflow:hidden}
+  .lcd::after{content:"";position:absolute;inset:0;pointer-events:none;
+              background:repeating-linear-gradient(180deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+  .lcd div{font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:13px;line-height:1.6;
+           color:#bfe6ff;letter-spacing:.55px;white-space:pre;text-shadow:0 0 8px rgba(96,190,255,.3)}
+
+  .hw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .key{border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,#132135,#0d1828);
+       color:#cfdcee;font:inherit;font-size:12px;font-weight:600;padding:11px 0;cursor:pointer;touch-action:manipulation}
+  .key.rec{border-color:rgba(248,113,113,.45);color:#fca5a5}
+  .key.play{border-color:rgba(45,212,191,.45);color:#5eead4}
+  .key.minus{border-color:rgba(96,165,250,.4);color:#93c5fd}
+  .key.plus{border-color:rgba(251,146,60,.4);color:#fdba74}
+  .key:active,.key.press{transform:translateY(1px);filter:brightness(1.3)}
+
+  .wheels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .wheel{display:flex;align-items:center;gap:6px;background:#0a1423;border:1px solid #14213a;border-radius:12px;padding:6px 8px}
+  .wheel span{font-size:11px;color:var(--muted);flex:1;white-space:nowrap}
+  .wheel button{width:46px;height:40px;border-radius:10px;border:1px solid #1d2d47;background:#0f1c2f;
+                color:#9fb2cc;font-size:14px;line-height:1;cursor:pointer;touch-action:none;
+                display:flex;align-items:center;justify-content:center}
+  .wheel button.held{background:#17324a;color:#a5f3fc;border-color:rgba(45,212,191,.45);
+                     box-shadow:0 0 0 2px rgba(45,212,191,.15)}
+  .wheel button:active{background:#17324a;color:#a5f3fc}
+  .wheel.off{opacity:.45}
+
+  .extra{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+  .auto{border:1px solid rgba(167,139,250,.4);background:rgba(167,139,250,.1);color:#c4b5fd;
+        font:inherit;font-size:11.5px;font-weight:600;padding:8px 12px;border-radius:10px;cursor:pointer}
+  .auto:active{filter:brightness(1.3)}
+  .speed{display:flex;gap:3px;background:#0a1423;border:1px solid #14213a;border-radius:11px;padding:3px}
+  .speed button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:11.5px;padding:5px 9px;border-radius:8px;cursor:pointer}
+  .speed button.on{background:#16324a;color:#7dd3fc}
+
+  .log{margin-top:12px;background:#060d18;border:1px solid #12203a;border-radius:11px;padding:9px 11px;
+       font-family:Consolas,"Cascadia Mono",monospace;font-size:10.5px;line-height:1.66;color:#7d97b3;
+       max-height:120px;overflow:hidden;white-space:pre-wrap;word-break:break-all}
+  .log .hl{color:#5eead4}
+  .store{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:11.5px;color:var(--muted)}
+  .store button{border:1px solid #1d2d47;background:#0f1c2f;color:#8fa2ba;font:inherit;font-size:11px;
+                padding:5px 10px;border-radius:8px;cursor:pointer}
+
+  .model{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;
+         background:#0a1423;border:1px solid #14213a;border-radius:12px;padding:8px 10px}
+  .model .rng{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);flex:1;min-width:0}
+  .model input[type=range]{flex:1;min-width:40px;accent-color:#2dd4bf}
+  .model b{color:#cfe9e4;font-weight:600;min-width:20px;text-align:right}
+  .model .sw{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);white-space:nowrap}
+  .model input[type=checkbox]{accent-color:#f87171;width:14px;height:14px}
+
+  .route-box{width:100%;min-height:132px;max-height:220px;resize:vertical;background:#08121f;
+             border:1px solid #14243a;border-radius:11px;padding:9px 11px;color:#9fd8d3;
+             font-family:Consolas,"Cascadia Mono",monospace;font-size:12px;line-height:1.6;outline:none}
+  .route-box:focus{border-color:rgba(45,212,191,.45)}
+  .rstats{margin-top:8px;font-size:11px;color:var(--muted);font-family:Consolas,monospace}
+  .ractions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+  .ractions .rb{border:1px solid #1d2d47;background:#0f1c2f;color:#a8b8cd;font:inherit;font-size:11.5px;
+                font-weight:600;padding:9px 0;border-radius:10px;cursor:pointer}
+  .ractions .rb:active{filter:brightness(1.3)}
+  .ractions .rb.primary{border-color:rgba(45,212,191,.45);background:rgba(45,212,191,.12);color:#5eead4}
+  .ractions .rb.home{border-color:rgba(251,146,60,.45);background:rgba(251,146,60,.1);color:#fdba74}
+
+  /* ---------------- 会话码 ---------------- */
+  .pair .btn{font:inherit;font-size:12px;font-weight:600;color:#08131f;background:var(--accent);
+             border:0;border-radius:9px;padding:7px 12px;cursor:pointer}
+  .code{margin-top:4px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.7;
+        color:#9fd8d3;background:#08121f;border:1px solid #14243a;border-radius:11px;padding:10px 12px;
+        word-break:break-all;letter-spacing:.4px}
+  .code.empty{color:#566a85}
+  .tip{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.7}
+  .tip code{color:#a8b8cd;background:#0a1526;border:1px solid #14213a;border-radius:6px;padding:1px 6px;font-size:11px}
+
+  footer{text-align:center;font-size:11px;color:#4a5b73;margin-top:6px}
+  .flash{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,18px);
+         background:#122035;border:1px solid #1f3350;color:#cfe9e4;border-radius:11px;padding:9px 16px;font-size:12.5px;
+         opacity:0;transition:.25s;pointer-events:none}
+  .flash.show{opacity:1;transform:translate(-50%,0)}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><b>洗脚桶</b><span>手机看板</span></div>
+    <div class="pill"><i class="dot" id="dot"></i><span id="status">仿真中</span></div>
+  </header>
+
+  <div class="modes">
+    <button type="button" data-mode="sim" class="on">仿真电路</button>
+    <button type="button" data-mode="live">实时数据</button>
+  </div>
+
+  <section class="card">
+    <div class="row" style="margin-bottom:2px">
+      <span class="label">水温</span>
+      <span class="mode" id="mode" data-m="IDLE">IDLE</span>
+    </div>
+    <div class="temp-line"><div class="temp" id="temp">--.-</div><div class="deg">°C</div></div>
+    <div class="hero-meta">
+      <span class="chip">设定 <b id="target">--</b> °C</span>
+      <span class="chip heat" id="heat"><i class="lamp"></i><span id="heatText">加热 关</span></span>
+      <span class="chip" id="delta">—</span>
+    </div>
+    <canvas class="trend" id="trend"></canvas>
+  </section>
+
+  <!-- 仿真控制面板 -->
+  <section class="card" id="panelCard">
+    <div class="row head"><span>设备面板</span><span class="hint" id="simHint">按住轮子推着走</span></div>
+    <div class="lcd" id="lcd">
+      <div id="lcd0"></div><div id="lcd1"></div><div id="lcd2"></div><div id="lcd3"></div>
+    </div>
+    <div class="hw">
+      <button class="key rec" data-key="rec" type="button">REC</button>
+      <button class="key play" data-key="play" type="button">PLAY</button>
+      <button class="key minus" data-key="minus" type="button">TEMP −</button>
+      <button class="key plus" data-key="plus" type="button">TEMP +</button>
+    </div>
+    <div class="wheels" id="wheels">
+      <div class="wheel"><span>左轮</span><button data-wheel="L-" type="button">◀</button><button data-wheel="L+" type="button">▶</button></div>
+      <div class="wheel"><span>右轮</span><button data-wheel="R-" type="button">◀</button><button data-wheel="R+" type="button">▶</button></div>
+    </div>
+    <div class="extra">
+      <button class="auto" id="autoBtn" type="button">自动走一段</button>
+      <div class="speed" id="speedSeg">
+        <button type="button" data-speed="1" class="on">1×</button>
+        <button type="button" data-speed="4">4×</button>
+        <button type="button" data-speed="16">16×</button>
+      </div>
+    </div>
+    <div class="model">
+      <label class="rng">环境 <input type="range" id="ambient" min="10" max="50" step="1" value="24"><b id="ambientVal">24</b>°C</label>
+      <label class="sw"><input type="checkbox" id="fault"><span>传感器断开</span></label>
+    </div>
+    <div class="store">
+      <span id="storeText">EEPROM：空</span>
+      <button id="clearBtn" type="button">清空</button>
+    </div>
+  </section>
+
+  <section class="card" id="routeCard">
+    <div class="row head" id="routeHead" style="cursor:pointer;margin-bottom:0">
+      <span>路线调试</span>
+      <span class="hint"><span id="routeToggle">展开</span> ▾</span>
+    </div>
+    <div id="routeBody" class="hidden" style="margin-top:12px">
+      <textarea id="routeText" class="route-box" spellcheck="false"
+        placeholder="每行一段：L,R&#10;例如&#10;5,5&#10;3,7&#10;6,6"></textarea>
+      <div class="rstats" id="routeStats">路线为空</div>
+      <div class="ractions">
+        <button class="rb primary" id="applyBtn" type="button">应用修改</button>
+        <button class="rb" id="reverseBtn" type="button">反向（倒序取反）</button>
+        <button class="rb home" id="homeBtn" type="button">跟路径复位</button>
+        <button class="rb" id="copyRouteBtn" type="button">复制路线</button>
+      </div>
+      <p class="tip">扫描记录下来的就是每段左右编码器计数。改完点「应用修改」即可回放；
+        「跟路径复位」从终点沿原路走回起点。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row head"><span id="progLabel">重放进度</span><b id="progNums"><span id="p">0</span> / <span id="total">0</span> 段</b></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="grid4">
+      <div><em id="dist">0.0</em><small>路线 m</small></div>
+      <div><em id="x">+0.00</em><small>X m</small></div>
+      <div><em id="y">+0.00</em><small>Y m</small></div>
+      <div><em id="yaw">+0</em><small>朝向 °</small></div>
+    </div>
+  </section>
+
+  <section class="card map-card">
+    <div class="row head"><span>路线轨迹</span><span class="hint" id="mapHint">—</span></div>
+    <canvas id="map"></canvas>
+  </section>
+
+  <section class="card" id="logCard">
+    <div class="row head"><span>串口日志</span><span class="hint">115200 bps</span></div>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section class="card pair hidden" id="pairCard">
+    <div class="row head"><span>会话码</span><button class="btn" id="copyBtn" type="button">复制 LINK</button></div>
+    <div class="code empty" id="code">等待 relay 服务…</div>
+    <p class="tip">把这串贴到 Wokwi 串口监视器：<code>LINK + 48 位码</code>，回车后设备开始上报。</p>
+  </section>
+
+  <footer id="foot">—</footer>
+</div>
+<div class="flash" id="flash">已复制</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const DIST = 0.010, TRACK = 0.18, WINDOW = 90;
+  const STEPS_PER_TICK = 10, STEP_MS = 14, SAMPLE_MS = 180, CAPACITY = 240;
+
+  const S = {
+    mode: 'sim', snap: null, at: 0, code: '', live: false,
+    hist: [], route: null, routeKey: '', lcdDirty: true
+  };
+
+  const fmt = (v, d) => {
+    const t = Math.abs(v).toFixed(d);
+    return (v < 0 && Number(t) !== 0 ? '−' : '+') + t;
+  };
+
+  /* ================================================================ 网络 */
+  function connect() {
+    let es;
+    try { es = new EventSource('/events'); } catch (e) { return; }
+    es.onmessage = (ev) => {
+      let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (msg.type === 'hello') {
+        if (msg.code) setCode(msg.code);
+        if (msg.snapshot) applySnapshot(msg.snapshot, Date.now() - (msg.ageMs || 0), 'net');
+        S.live = true;
+      } else if (msg.type === 'snapshot') {
+        applySnapshot(msg.snapshot, msg.at || Date.now(), 'net');
+        S.live = true;
+      } else if (msg.type === 'reset') {
+        setCode(msg.code);
+        if (S.mode === 'live') { S.snap = null; S.hist = []; S.route = null; render(); }
+      }
+    };
+    es.onerror = () => { S.live = false; };
+  }
+
+  async function poll() {
+    if (S.mode !== 'live') return;
+    try {
+      const res = await fetch('/api/state', { cache: 'no-store' });
+      if (!res.ok) throw new Error('http ' + res.status);
+      const data = await res.json();
+      if (data.code) setCode(data.code);
+      if (data.snapshot) applySnapshot(data.snapshot, Date.now() - (data.ageMs || 0), 'net');
+      S.live = true;
+    } catch (e) { S.live = false; }
+    render();
+  }
+
+  function setCode(code) {
+    S.code = code || '';
+    const el = $('code');
+    if (S.code) { el.textContent = S.code; el.classList.remove('empty'); }
+    else { el.textContent = '等待 relay 服务…'; el.classList.add('empty'); }
+  }
+
+  function applySnapshot(snap, at, source) {
+    if (!snap || typeof snap !== 'object') return;
+    if (S.mode === 'sim' && source !== 'sim') return;
+    if (S.mode === 'live' && source === 'sim') return;
+    const prev = S.snap;
+    S.snap = snap;
+    S.at = at || Date.now();
+    const t = snap.w >= 0 ? snap.w / 10 : null;
+    if (t !== null && (!prev || prev.w !== snap.w || S.hist.length === 0)) {
+      S.hist.push(t);
+      if (S.hist.length > WINDOW) S.hist.shift();
+    }
+    // 仿真时每帧都来一次，限制重绘频率
+    if (source === 'sim') {
+      const now = performance.now();
+      if (now - (S.lastPaint || 0) < 45) return;
+      S.lastPaint = now;
+    }
+    render();
+  }
+
+  /* ============================================================ 固件仿真 */
+  const D = {
+    t: 0, speed: 1, acc: 0, lastPulse: 0, btnAt: {},
+    mode: 'IDLE', target: 40, ambient: 24, temp: 24.6, heat: false, water: 246,
+    pending: [], saved: [], playRoute: [], base: { x: 0, y: 0, a: 0 }, returning: false,
+    x: 0, y: 0, a: 0,
+    seg: 0, stepIndex: 0, pulses: 1, leftErr: 0, rightErr: 0,
+    leftSteps: 0, rightSteps: 0, emittedL: 0, emittedR: 0,
+    ticksL: 0, ticksR: 0, prevL: 0, prevR: 0,
+    nextSample: 0, nextTemp: 0, nextDisplay: 0,
+    manual: { L: 0, R: 0 }, autoUntil: 0, scripted: false,
+    log: [], lcd: ['', '', '', ''], lcdAt: 0, logDirty: true,
+    bootAt: 0
+  };
+
+  const MODES = ['IDLE', 'READY', 'REC', 'PLAY', 'DONE', 'STOP', 'FULL'];
+  const modeName = () => (D.mode === 'REC' ? 'REC' : D.mode === 'STOP' ? 'STOP' : D.mode);
+
+  function slog(line) {
+    D.log.push(line);
+    if (D.log.length > 200) D.log.shift();
+    D.logDirty = true;
+  }
+
+  function loadRoute() {
+    try {
+      const raw = localStorage.getItem('footbath.route.v1');
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (Array.isArray(data) && data.length && data.length <= CAPACITY) {
+        D.saved = data.map((s) => [Number(s[0]) | 0, Number(s[1]) | 0]);
+        D.mode = 'READY';
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function persistRoute() {
+    try { localStorage.setItem('footbath.route.v1', JSON.stringify(D.saved)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---- 物理：水温模型（同 water-model.chip.c） ---- */
+  function updateWater() {
+    const heat = D.heat ? 1.40 : 0;
+    D.temp += 0.1 * (heat - 0.027 * (D.temp - D.ambient));
+  }
+
+  /* ---- 温度控制（同 temperatureControl()） ---- */
+  function tempControl() {
+    const sample = Math.round(D.temp * 10);
+    const wasValid = D.water >= 0;
+    // 传感器被拔掉（chip 的 sensorFault=1）时 I2C 读不到，water = -1
+    const valid = !D.sensorFault && !(sample < 0 || sample > 900);
+    D.water = valid ? sample : -1;
+    const wasHeating = D.heat;
+    if (D.water < 0 || D.water >= D.target * 10 || D.water >= 450) D.heat = false;
+    else if (D.water <= D.target * 10 - 5) D.heat = true;
+    if (D.water < 0 && wasValid) slog('TEMP SENSOR ERROR: heater disabled');
+    if (D.water >= 0 && D.heat !== wasHeating) {
+      slog(`HEATER ${D.heat ? 'ON' : 'OFF'} at ${(D.water / 10).toFixed(1)} C (set ${D.target} C)`);
+    }
+  }
+
+  /* ---- 画面刷新（同 refreshDisplay()） ---- */
+  function refreshDisplay() {
+    const w = D.water;
+    const l0 = w < 0 ? `WATER --.-  SET ${D.target}C`
+                     : `WATER ${(w / 10).toFixed(1)}  SET ${D.target}C`;
+    const heatText = w < 0 ? 'TEMP ERR' : (D.heat ? 'HEAT ON' : 'HEAT OFF');
+    const count = D.mode === 'REC' ? D.pending.length : D.saved.length;
+    const l1 = `${heatText.padEnd(9, ' ')} ${modeName()} ${String(count).padStart(3, '0')}`;
+    const l2 = `X${D.x >= 0 ? '+' : '-'}${Math.abs(D.x).toFixed(2)} Y${D.y >= 0 ? '+' : '-'}${Math.abs(D.y).toFixed(2)} m`;
+    let l3;
+    if (D.mode === 'IDLE') l3 = 'REC: teach a route';
+    else {
+      const deg = Math.round(D.a * 180 / Math.PI);
+      l3 = `DIR ${(deg < 0 ? '-' : '+') + String(Math.abs(deg)).padStart(3, '0')} deg`;
+    }
+    D.lcd = [l0.slice(0, 20), l1.slice(0, 20), l2.slice(0, 20), l3.slice(0, 20)];
+    S.lcdDirty = true;
+  }
+
+  /* ---- 位姿积分（同 updatePose()） ---- */
+  function updatePose(l, r) {
+    const travel = (l + r) * 0.5 * DIST;
+    const turn = (r - l) * DIST / TRACK;
+    const ht = turn * 0.5;
+    const chord = Math.abs(ht) < 1e-4 ? travel : travel * Math.sin(ht) / ht;
+    D.x += chord * Math.cos(D.a + ht);
+    D.y += chord * Math.sin(D.a + ht);
+    D.a = ((D.a + turn + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  }
+
+  /* ---- 录制（同 toggleRecording / captureSample / finishRecording） ---- */
+  function toggleRecording() {
+    if (D.mode === 'PLAY') return;
+    if (D.mode === 'REC') {
+      captureSample();
+      finishRecording(false);
+      return;
+    }
+    D.pending = [];
+    D.x = 0; D.y = 0; D.a = 0;
+    D.prevL = D.ticksL; D.prevR = D.ticksR;
+    D.nextSample = D.t + SAMPLE_MS;
+    D.mode = 'REC';
+    slog('REC START: hand-push from the start position');
+    refreshDisplay();
+  }
+
+  function captureSample() {
+    const left = D.ticksL, right = D.ticksR;
+    const dl = Math.round(left - D.prevL), dr = Math.round(right - D.prevR);
+    D.prevL = left; D.prevR = right;
+    if (!dl && !dr) return;
+    if (D.pending.length === CAPACITY || Math.abs(dl) > 1000 || Math.abs(dr) > 1000) {
+      finishRecording(true);
+      return;
+    }
+    D.pending.push([dl, dr]);
+    updatePose(dl, dr);
+    slog(`REC ${String(D.pending.length).padStart(3, '0')} L${dl >= 0 ? '+' : ''}${dl} R${dr >= 0 ? '+' : ''}${dr}`);
+  }
+
+  function finishRecording(full) {
+    if (!D.pending.length) {
+      D.mode = D.saved.length ? 'READY' : 'IDLE';
+      slog('REC EMPTY');
+      return;
+    }
+    D.saved = D.pending.slice();
+    D.pending = [];
+    persistRoute();
+    syncRouteText();
+    D.mode = full ? 'FULL' : 'READY';
+    slog(`REC ${full ? 'FULL' : 'SAVED'}: ${D.saved.length} segments, X=${D.x.toFixed(3)} Y=${D.y.toFixed(3)} yaw=${(D.a * 180 / Math.PI).toFixed(1)} (flash saved)`);
+  }
+
+  /* ---- 重放（同 togglePlayback / prepareSegment / playbackStep） ---- */
+  function prepareSegment() {
+    const seg = D.playRoute[D.seg];
+    D.leftSteps = Math.abs(seg[0]) * STEPS_PER_TICK;
+    D.rightSteps = Math.abs(seg[1]) * STEPS_PER_TICK;
+    D.pulses = Math.max(D.leftSteps, D.rightSteps) || 1;
+    D.stepIndex = 0; D.leftErr = 0; D.rightErr = 0; D.emittedL = 0; D.emittedR = 0;
+    slog(`PLAY ${String(D.seg + 1).padStart(3, '0')} L${seg[0] >= 0 ? '+' : ''}${seg[0]} R${seg[1] >= 0 ? '+' : ''}${seg[1]}`);
+  }
+
+  function togglePlayback() {
+    if (D.mode === 'PLAY') {
+      // 同固件：停下时把当前段已走的步数补进位姿
+      const seg = D.playRoute[D.seg];
+      if (seg) {
+        updatePose(Math.sign(seg[0] || 0) * (D.emittedL / STEPS_PER_TICK),
+                   Math.sign(seg[1] || 0) * (D.emittedR / STEPS_PER_TICK));
+      }
+      D.mode = 'STOP';
+      slog('PLAY STOPPED');
+      return;
+    }
+    if (D.mode === 'REC' || !D.saved.length) return;
+    startPlayback(D.saved, { x: 0, y: 0, a: 0 }, false);
+  }
+
+  function pathEnd(route) {
+    let x = 0, y = 0, h = 0;
+    for (let i = 0; i < route.length; i++) {
+      const l = route[i][0], r = route[i][1];
+      const travel = (l + r) / 2 * DIST;
+      const turn = (r - l) * DIST / TRACK;
+      const ht = turn / 2;
+      const chord = Math.abs(ht) < 1e-4 ? travel : travel * Math.sin(ht) / ht;
+      x += chord * Math.cos(h + ht);
+      y += chord * Math.sin(h + ht);
+      h += turn;
+    }
+    return { x, y, a: h };
+  }
+
+  function startPlayback(route, pose, returning) {
+    if (!route || !route.length) return;
+    const p = pose || { x: 0, y: 0, a: 0 };
+    D.playRoute = route;
+    D.base = p;
+    D.returning = !!returning;
+    D.x = p.x; D.y = p.y; D.a = p.a;
+    D.seg = 0; D.lastPulse = D.t;
+    D.mode = 'PLAY';
+    slog(returning ? 'HOME: following the recorded path back' : 'PLAY START: same route origin and heading assumed');
+    prepareSegment();
+    refreshDisplay();
+  }
+
+  // 沿原路走回起点：段序倒排、左右取反（保持同样的圆弧，行程反向）
+  function startReturn() {
+    if (!D.saved.length) return flash('还没有路线');
+    if (D.mode === 'PLAY') togglePlayback();
+    if (D.mode === 'REC') return flash('先结束录制');
+    const end = pathEnd(D.saved);
+    const back = D.saved.slice().reverse().map((s) => [-s[0], -s[1]]);
+    startPlayback(back, end, true);
+  }
+
+  function playbackPulse() {
+    D.leftErr += D.leftSteps;
+    D.rightErr += D.rightSteps;
+    if (D.leftErr >= D.pulses) { D.leftErr -= D.pulses; D.emittedL++; }
+    if (D.rightErr >= D.pulses) { D.rightErr -= D.pulses; D.emittedR++; }
+    D.stepIndex++;
+    if (D.stepIndex < D.pulses) return;
+    const seg = D.playRoute[D.seg];
+    updatePose(seg[0], seg[1]);
+    D.seg++;
+    if (D.seg < D.playRoute.length) { prepareSegment(); return; }
+    D.mode = 'DONE';
+    const err = Math.hypot(D.x, D.y) * 1000;
+    slog(`PLAY DONE: ${D.seg} segments, X=${D.x.toFixed(3)} Y=${D.y.toFixed(3)} yaw=${(D.a * 180 / Math.PI).toFixed(1)}` +
+      (D.returning ? `  |  HOME error ${err.toFixed(1)} mm` : ''));
+    D.returning = false;
+  }
+
+  /* ---- 输入：按键 / 轮子 / 自动 ---- */
+  function pressKey(key) {
+    // 固件里 pressed() 有 35 ms 消抖，这里保持一致
+    if (D.t - (D.btnAt[key] === undefined ? -999 : D.btnAt[key]) < 35) return;
+    D.btnAt[key] = D.t;
+    if (key === 'rec') toggleRecording();
+    else if (key === 'play') togglePlayback();
+    else if (key === 'minus' || key === 'plus') {
+      const before = D.target;
+      D.target = Math.max(35, Math.min(43, D.target + (key === 'plus' ? 1 : -1)));
+      if (D.target !== before) { tempControl(); refreshDisplay(); }
+    }
+    renderSim();
+  }
+
+  function driveWheels(dt) {
+    // 手推速度约 30 tick/s（0.3 m/s），与在 Wokwi 里转 KY-040 的手感接近
+    const rate = 3; // 每 100ms 的编码器计数
+    if (D.mode === 'REC') {
+      if (D.manual.L) D.ticksL += D.manual.L * rate * dt / 100;
+      if (D.manual.R) D.ticksR += D.manual.R * rate * dt / 100;
+    }
+    if (D.autoUntil > D.t) {
+      const phase = D.t / 850;
+      const base = 3, diff = 1.4 * Math.sin(phase);
+      D.ticksL += (base + diff) * dt / 100;
+      D.ticksR += (base - diff) * dt / 100;
+    }
+  }
+
+  /* ---- 主循环 ---- */
+  let lastFrame = 0, rafId = 0;
+
+  function simFrame(ts) {
+    if (S.mode !== 'sim') return;
+    rafId = requestAnimationFrame(simFrame);
+    if (!lastFrame) lastFrame = ts;
+    let dtReal = ts - lastFrame;
+    lastFrame = ts;
+    if (dtReal > 120) dtReal = 120;
+    if (dtReal < 0) dtReal = 0;
+
+    const dt = dtReal * D.speed;
+    D.t += dt;
+
+    driveWheels(dt);
+
+    if (D.nextTemp <= D.t) {
+      while (D.nextTemp <= D.t) { updateWater(); tempControl(); D.nextTemp += 100; }
+    }
+    if (D.nextDisplay <= D.t) {
+      while (D.nextDisplay <= D.t) { refreshDisplay(); D.nextDisplay += 160; }
+    }
+    if (D.mode === 'REC') {
+      while (D.nextSample <= D.t) { D.nextSample += SAMPLE_MS; captureSample(); }
+    }
+    if (D.mode === 'PLAY') {
+      let n = 0;
+      while (D.t - D.lastPulse >= STEP_MS && D.mode === 'PLAY' && n < 600) {
+        D.lastPulse += STEP_MS;
+        playbackPulse();
+        n++;
+      }
+      if (D.t - D.lastPulse > 1000) D.lastPulse = D.t;
+    }
+
+    if (D.scripted && D.t >= D.autoUntil) {
+      D.scripted = false;
+      if (D.mode === 'REC') { captureSample(); finishRecording(false); }
+      if (D.saved.length) togglePlayback();
+    }
+
+    emitSnapshot();
+    renderSim();
+  }
+
+  function emitSnapshot() {
+    const playing = D.mode === 'PLAY' || D.mode === 'STOP';
+    const route = D.mode === 'REC' ? D.pending : (playing ? D.playRoute : D.saved);
+    const progress = playing ? D.seg : (D.mode === 'DONE' || D.mode === 'REC' ? route.length : 0);
+    const fraction = playing && D.pulses ? D.stepIndex / D.pulses : 0;
+    applySnapshot({
+      v: 1, ms: Math.round(D.t), w: D.water, t: D.target, h: D.heat ? 1 : 0,
+      m: modeName(), x: D.x, y: D.y, a: D.a,
+      p: progress, f: fraction, r: route,
+      sx: playing ? D.base.x : 0, sy: playing ? D.base.y : 0, sa: playing ? D.base.a : 0,
+      sim: true
+    }, Date.now(), 'sim');
+  }
+
+  /* ================================================================ 渲染 */
+  function render() {
+    const snap = S.snap;
+    const mode = (snap && snap.m) || 'IDLE';
+    $('mode').textContent = mode;
+    $('mode').dataset.m = mode;
+
+    const valid = snap && snap.w >= 0;
+    const temp = valid ? snap.w / 10 : null;
+    $('temp').textContent = temp === null ? '--.-' : temp.toFixed(1);
+    $('temp').classList.toggle('bad', !!snap && !valid);
+    $('target').textContent = snap ? snap.t : '--';
+
+    const heatOn = !!(snap && snap.h);
+    $('heat').classList.toggle('on', heatOn);
+    $('heatText').textContent = snap ? (heatOn ? '加热 中' : '加热 关') : '加热 关';
+
+    if (snap && valid) {
+      const d = temp - snap.t;
+      $('delta').textContent = Math.abs(d) < 0.05 ? '已达设定' : (d > 0 ? '高于设定 ' + d.toFixed(1) : '低于设定 ' + (-d).toFixed(1));
+    } else if (snap) $('delta').textContent = '传感器异常';
+    else $('delta').textContent = '—';
+
+    const segs = snap && Array.isArray(snap.r) ? snap.r : [];
+    const bx = (snap && snap.sx) || 0, by = (snap && snap.sy) || 0, ba = (snap && snap.sa) || 0;
+    const key = segs.length + ':' + bx + ',' + by + ',' + ba + ':' +
+      (segs.length ? segs[0][0] + ',' + segs[0][1] + ',' + segs[segs.length - 1][0] + ',' + segs[segs.length - 1][1] : '');
+    if (key !== S.routeKey) { S.routeKey = key; S.route = segs.length ? routePoints(segs, [bx, by, ba]) : null; }
+
+    let length = 0;
+    for (let i = 0; i < segs.length; i++) length += (Math.abs(segs[i][0]) + Math.abs(segs[i][1])) / 2 * DIST;
+
+    const recording = mode === 'REC';
+    const p = snap ? Math.max(0, Math.min(snap.p || 0, segs.length)) : 0;
+    $('progLabel').textContent = recording ? '录制中' : '重放进度';
+    $('progNums').style.display = recording ? 'none' : '';
+    $('p').textContent = p;
+    $('total').textContent = segs.length;
+    $('bar').style.width = recording ? '0%' : (segs.length ? (100 * p / segs.length).toFixed(1) + '%' : '0%');
+    $('dist').textContent = length.toFixed(1);
+    $('x').textContent = snap ? fmt(snap.x || 0, 2) : '+0.00';
+    $('y').textContent = snap ? fmt(snap.y || 0, 2) : '+0.00';
+    $('yaw').textContent = snap ? Math.round((snap.a || 0) * 180 / Math.PI) : '+0';
+    $('mapHint').textContent = segs.length ? (recording ? '录制中 ' + segs.length + ' 段' : p + ' 段已走 / ' + segs.length + ' 段') : '尚无路线';
+
+    drawTrend();
+    drawMap();
+    tick();
+  }
+
+  function renderSim() {
+    for (let i = 0; i < 4; i++) {
+      const el = $('lcd' + i);
+      if (el.textContent !== D.lcd[i]) el.textContent = D.lcd[i];
+    }
+    if (D.logDirty) {
+      D.logDirty = false;
+      const lines = D.log.slice(-6).map((line) => line.replace(/^(REC|PLAY|HEATER|TEMP)/, '<span class="hl">$1</span>'));
+      $('log').innerHTML = lines.join('\n');
+    }
+    $('storeText').textContent = 'EEPROM：' + (D.saved.length ? D.saved.length + ' 段' : '空');
+    const recMode = D.mode === 'REC';
+    $('wheels').classList.toggle('off', !recMode);
+    $('autoBtn').textContent = D.scripted ? '演示中…' : (recMode ? '自动走一段' : '一键演示');
+    $('simHint').textContent = recMode ? '按住 ◀ ▶ 推轮子' : (D.mode === 'PLAY' ? '正在重放' : '按 REC 开始教路线');
+  }
+
+  function tick() {
+    const age = S.snap ? Date.now() - S.at : Infinity;
+    const dot = $('dot'), status = $('status');
+    dot.className = 'dot';
+    if (S.mode === 'sim') {
+      dot.classList.add('sim');
+      status.textContent = '仿真中';
+      $('foot').textContent = '仿真运行 ' + (D.t / 1000).toFixed(1) + ' s · ' + D.speed + '× · ' + D.saved.length + ' 段已存';
+      return;
+    }
+    if (S.snap && age < 6000) {
+      dot.classList.add('live');
+      status.textContent = '实时';
+    } else if (S.snap) {
+      dot.classList.add('stale');
+      status.textContent = '数据中断';
+    } else {
+      status.textContent = S.live ? '等待上报' : '未连接';
+    }
+    if (S.snap) {
+      const secs = age / 1000;
+      $('foot').textContent = '最后更新 ' + (secs < 1 ? '刚刚' : secs.toFixed(0) + ' 秒前') + (S.snap.sim ? ' · 模拟数据' : '');
+    } else {
+      $('foot').textContent = '等待设备数据…';
+    }
+  }
+
+  /* ============================================================ 画布 */
+  function fit(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w: rect.width, h: rect.height };
+  }
+
+  function routePoints(segments, pose) {
+    const start = pose || [0, 0, 0];
+    const pts = [[start[0], start[1]]];
+    let x = start[0], y = start[1], h = start[2];
+    for (let i = 0; i < segments.length; i++) {
+      const l = segments[i][0] || 0, r = segments[i][1] || 0;
+      const travel = (l + r) / 2 * DIST;
+      const turn = (r - l) * DIST / TRACK;
+      const ht = turn / 2;
+      const chord = Math.abs(ht) < 1e-4 ? travel : travel * Math.sin(ht) / ht;
+      x += chord * Math.cos(h + ht);
+      y += chord * Math.sin(h + ht);
+      h += turn;
+      pts.push([x, y]);
+    }
+    return pts;
+  }
+
+  function drawTrend() {
+    const { ctx, w, h } = fit($('trend'));
+    ctx.clearRect(0, 0, w, h);
+    const hist = S.hist;
+    const target = S.snap ? S.snap.t : 40;
+    if (hist.length < 2) return;
+
+    let lo = Math.min.apply(null, hist), hi = Math.max.apply(null, hist);
+    const pad = Math.max(0.35, (hi - lo) * 0.4);
+    lo -= pad; hi += pad;
+    if (hi - lo < 1.2) { const mid = (lo + hi) / 2; lo = mid - 0.6; hi = mid + 0.6; }
+    const y = (v) => h - 6 - ((v - lo) / (hi - lo)) * (h - 12);
+
+    if (target >= lo && target <= hi) {
+      ctx.save();
+      ctx.setLineDash([4, 5]);
+      ctx.strokeStyle = 'rgba(251,146,60,.5)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, y(target)); ctx.lineTo(w, y(target)); ctx.stroke();
+      ctx.restore();
+    }
+
+    const slots = Math.max(hist.length - 1, 1);
+    const step = hist.length <= WINDOW ? w / slots : w / (WINDOW - 1);
+    const x = (i) => hist.length <= WINDOW ? i * step : w - (hist.length - 1 - i) * step;
+
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, 'rgba(45,212,191,.26)');
+    grad.addColorStop(1, 'rgba(45,212,191,0)');
+    ctx.beginPath();
+    ctx.moveTo(x(0), h);
+    for (let i = 0; i < hist.length; i++) ctx.lineTo(x(i), y(hist[i]));
+    ctx.lineTo(x(hist.length - 1), h);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.beginPath();
+    for (let i = 0; i < hist.length; i++) {
+      const px = x(i), py = y(hist[i]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = '#5eead4';
+    ctx.lineWidth = 1.8;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    const lx = x(hist.length - 1), ly = y(hist[hist.length - 1]);
+    ctx.beginPath(); ctx.arc(lx, ly, 2.6, 0, Math.PI * 2);
+    ctx.fillStyle = '#eafffb'; ctx.fill();
+  }
+
+  function drawMap() {
+    const canvas = $('map');
+    const { ctx, w, h } = fit(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const snap = S.snap, pts = S.route;
+    if (!pts) {
+      ctx.fillStyle = '#3f5170';
+      ctx.font = '12px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(S.mode === 'sim' ? '按 REC 开始教路线' : '尚无路线数据', w / 2, h / 2);
+      return;
+    }
+
+    let minX = 0, maxX = 0, minY = 0, maxY = 0;
+    for (const p of pts) { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); }
+    if (snap) { minX = Math.min(minX, snap.x); maxX = Math.max(maxX, snap.x); minY = Math.min(minY, snap.y); maxY = Math.max(maxY, snap.y); }
+    const pad = 26;
+    const spanX = Math.max(maxX - minX, 0.4), spanY = Math.max(maxY - minY, 0.4);
+    const scale = Math.min((w - pad * 2) / spanX, (h - pad * 2) / spanY);
+    const ox = (w - spanX * scale) / 2 - minX * scale;
+    const oy = (h - spanY * scale) / 2 + maxY * scale;
+    const P = (x, yy) => [ox + x * scale, oy - yy * scale];
+
+    const done = Math.max(0, Math.min(snap ? snap.p || 0 : 0, pts.length - 1));
+
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++) { const q = P(pts[i][0], pts[i][1]); if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]); }
+    ctx.strokeStyle = 'rgba(96,165,250,.26)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 5]);
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    if (done > 0) {
+      ctx.beginPath();
+      for (let i = 0; i <= done; i++) { const q = P(pts[i][0], pts[i][1]); if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]); }
+      ctx.strokeStyle = '#2dd4bf';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+    }
+
+    const s0 = P(0, 0);
+    ctx.beginPath(); ctx.arc(s0[0], s0[1], 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#34d399'; ctx.fill();
+    ctx.fillStyle = '#6b829f';
+    ctx.font = '10px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('起点', s0[0], Math.min(s0[1] + 20, h - 4));
+
+    if (!snap) return;
+    const c = P(snap.x, snap.y);
+    const ang = -(snap.a || 0);
+    const heat = !!snap.h;
+
+    ctx.beginPath(); ctx.arc(c[0], c[1], 11, 0, Math.PI * 2);
+    ctx.fillStyle = heat ? 'rgba(251,146,60,.16)' : 'rgba(45,212,191,.16)';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(c[0], c[1]);
+    ctx.lineTo(c[0] + Math.cos(ang) * 16, c[1] + Math.sin(ang) * 16);
+    ctx.strokeStyle = heat ? '#fdba74' : '#5eead4';
+    ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    ctx.stroke();
+
+    ctx.beginPath(); ctx.arc(c[0], c[1], 5.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#f8fafc'; ctx.fill();
+    ctx.strokeStyle = heat ? '#fb923c' : '#2dd4bf';
+    ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  /* ============================================================ 交互 */
+  function setMode(mode, fromUser) {
+    S.mode = mode;
+    document.querySelectorAll('.modes button').forEach((b) => b.classList.toggle('on', b.dataset.mode === mode));
+    $('panelCard').classList.toggle('hidden', mode !== 'sim');
+    $('logCard').classList.toggle('hidden', mode !== 'sim');
+    $('pairCard').classList.toggle('hidden', mode !== 'live');
+    S.snap = null; S.hist = []; S.route = null; S.routeKey = '';
+    cancelAnimationFrame(rafId);
+    lastFrame = 0;
+
+    if (mode === 'sim') {
+      refreshDisplay();
+      renderSim();
+      emitSnapshot();
+      rafId = requestAnimationFrame(simFrame);
+    } else {
+      poll();
+    }
+    if (fromUser) { try { localStorage.setItem('footbath.mode', mode); } catch (e) { } }
+    render();
+  }
+
+  document.querySelectorAll('.modes button').forEach((b) => {
+    b.addEventListener('click', () => setMode(b.dataset.mode, true));
+  });
+
+  document.querySelectorAll('.key').forEach((b) => {
+    b.addEventListener('click', () => {
+      b.classList.add('press');
+      setTimeout(() => b.classList.remove('press'), 120);
+      pressKey(b.dataset.key);
+    });
+  });
+
+  document.querySelectorAll('.wheel button').forEach((b) => {
+    const dir = b.dataset.wheel;
+    const wheel = dir[0];
+    const sign = dir[1] === '+' ? 1 : -1;
+
+    const on = (ev) => {
+      ev.preventDefault();
+      // 捕获指针：手指稍微移出按钮也不会断
+      if (b.setPointerCapture) { try { b.setPointerCapture(ev.pointerId); } catch (e) { } }
+      b.classList.add('held');
+      D.manual[wheel] = sign;
+      // 轻点也要有反应：按下立刻记 1 个 tick，避免被 180ms 采样取整吃掉
+      if (wheel === 'L') D.ticksL += sign; else D.ticksR += sign;
+      if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { } }
+      if (D.mode !== 'REC') flashOnce('先按 REC 开始录制');
+    };
+    const off = () => { b.classList.remove('held'); D.manual[wheel] = 0; };
+
+    b.addEventListener('pointerdown', on);
+    b.addEventListener('pointerup', off);
+    b.addEventListener('pointercancel', off);
+    b.addEventListener('lostpointercapture', off);
+    // 兜底：鼠标拖出窗口 / 指针丢失也要停
+    window.addEventListener('blur', off);
+  });
+
+  const releaseAll = () => {
+    D.manual.L = 0; D.manual.R = 0;
+    document.querySelectorAll('.wheel button').forEach((b) => b.classList.remove('held'));
+  };
+  window.addEventListener('pointerup', releaseAll);
+  window.addEventListener('pointercancel', releaseAll);
+
+  $('autoBtn').addEventListener('click', () => {
+    if (D.scripted) return;
+    if (D.mode === 'PLAY' || D.mode === 'STOP') togglePlayback();
+    if (D.mode === 'REC') {
+      D.autoUntil = D.t + 5000;
+      D.scripted = true;
+      slog('AUTO: pushing both wheels');
+      return;
+    }
+    // 一键演示：REC → 自动推轮 → 保存 → 播放
+    if (D.mode === 'PLAY' || D.mode === 'STOP' || D.mode === 'DONE') togglePlayback();
+    if (D.mode !== 'REC') toggleRecording();
+    if (D.mode === 'REC') {
+      D.autoUntil = D.t + 3600;
+      D.scripted = true;
+      slog('AUTO: recording a route');
+    }
+  });
+
+  document.querySelectorAll('#speedSeg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      D.speed = Number(b.dataset.speed);
+      document.querySelectorAll('#speedSeg button').forEach((x) => x.classList.toggle('on', x === b));
+    });
+  });
+
+  $('ambient').addEventListener('input', (ev) => {
+    D.ambient = Number(ev.target.value);
+    $('ambientVal').textContent = String(D.ambient);
+  });
+
+  $('fault').addEventListener('change', (ev) => {
+    D.sensorFault = ev.target.checked;
+    slog('WATER MODEL: sensorFault=' + (D.sensorFault ? 1 : 0));
+    tempControl(); refreshDisplay(); emitSnapshot(); renderSim();
+  });
+
+  /* ---- 路线调试 ---- */
+  function syncRouteText() {
+    $('routeText').value = D.saved.map((s) => s[0] + ',' + s[1]).join('\n');
+    updateRouteStats();
+  }
+
+  function updateRouteStats() {
+    const r = D.saved;
+    let len = 0;
+    for (let i = 0; i < r.length; i++) len += (Math.abs(r[i][0]) + Math.abs(r[i][1])) / 2 * DIST;
+    const end = pathEnd(r);
+    $('routeStats').textContent = r.length
+      ? r.length + ' 段 · 路径 ' + len.toFixed(2) + ' m · 终点 X' + fmt(end.x, 3) + ' Y' + fmt(end.y, 3)
+      : '路线为空';
+  }
+
+  function parseRouteText(text) {
+    const out = [];
+    const lines = text.split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i].trim();
+      if (!raw || raw[0] === '#') continue;
+      const parts = raw.split(/[,\s;]+/).filter(Boolean);
+      if (parts.length !== 2) throw new Error('第 ' + (i + 1) + ' 行：需要 L,R 两个数');
+      const l = Number(parts[0]), r = Number(parts[1]);
+      if (!Number.isFinite(l) || !Number.isFinite(r)) throw new Error('第 ' + (i + 1) + ' 行：不是数字');
+      if (Math.abs(l) > 1000 || Math.abs(r) > 1000) throw new Error('第 ' + (i + 1) + ' 行：超出 ±1000');
+      if (!l && !r) continue;
+      out.push([Math.round(l), Math.round(r)]);
+      if (out.length > CAPACITY) throw new Error('最多 ' + CAPACITY + ' 段');
+    }
+    return out;
+  }
+
+  function refreshAfterRouteEdit(msg) {
+    S.routeKey = '';
+    syncRouteText();
+    refreshDisplay();
+    emitSnapshot();
+    renderSim();
+    if (msg) flash(msg);
+  }
+
+  $('applyBtn').addEventListener('click', () => {
+    try {
+      const route = parseRouteText($('routeText').value);
+      D.saved = route;
+      persistRoute();
+      if (D.mode !== 'REC' && D.mode !== 'PLAY' && D.mode !== 'STOP') D.mode = route.length ? 'READY' : 'IDLE';
+      slog('ROUTE: ' + route.length + ' segments applied');
+      refreshAfterRouteEdit('已应用 ' + route.length + ' 段');
+    } catch (err) { flash(err.message); }
+  });
+
+  $('reverseBtn').addEventListener('click', () => {
+    if (!D.saved.length) return flash('还没有路线');
+    D.saved = D.saved.slice().reverse().map((s) => [-s[0], -s[1]]);
+    persistRoute();
+    slog('ROUTE: reversed');
+    refreshAfterRouteEdit('已反向');
+  });
+
+  $('homeBtn').addEventListener('click', () => {
+    startReturn();
+    renderSim();
+  });
+
+  $('copyRouteBtn').addEventListener('click', async () => {
+    const text = $('routeText').value;
+    if (!text.trim()) return flash('路线为空');
+    try { await navigator.clipboard.writeText(text); flash('路线已复制'); }
+    catch (e) { flash('复制失败，请手动选中'); }
+  });
+
+  $('routeHead').addEventListener('click', () => {
+    const hidden = $('routeBody').classList.toggle('hidden');
+    $('routeToggle').textContent = hidden ? '展开' : '收起';
+  });
+
+  $('clearBtn').addEventListener('click', () => {
+    D.saved = []; D.pending = [];
+    persistRoute();
+    if (D.mode !== 'REC') D.mode = D.saved.length ? 'READY' : 'IDLE';
+    slog('EEPROM cleared');
+    S.routeKey = '';
+    syncRouteText();
+    refreshDisplay();
+    emitSnapshot();
+    renderSim();
+    flash('路线已清空');
+  });
+
+  $('copyBtn').addEventListener('click', async () => {
+    const text = S.code ? 'LINK ' + S.code : '';
+    if (!text) return flash('还没有会话码');
+    try { await navigator.clipboard.writeText(text); flash('已复制 LINK 命令'); }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); flash('已复制 LINK 命令'); } catch (err) { flash('复制失败'); }
+      ta.remove();
+    }
+  });
+
+  let flashTimer = null;
+  let lastHintAt = 0;
+  function flashOnce(text) {
+    const now = Date.now();
+    if (now - lastHintAt < 2500) return;
+    lastHintAt = now;
+    flash(text);
+  }
+  function flash(text) {
+    const el = $('flash');
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => el.classList.remove('show'), 1500);
+  }
+
+  document.addEventListener('keydown', (ev) => {
+    if (S.mode !== 'sim') return;
+    const map = { r: 'rec', p: 'play', j: 'minus', k: 'plus' };
+    const key = map[ev.key.toLowerCase()];
+    if (key) { ev.preventDefault(); pressKey(key); }
+  });
+
+  window.addEventListener('resize', () => { drawTrend(); drawMap(); });
+  setInterval(tick, 500);
+  setInterval(() => { if (S.mode === 'live') poll(); }, 3000);
+
+  /* ============================================================== 启动 */
+  (function boot() {
+    loadRoute();
+    const usp = new URLSearchParams(location.search);
+    const param = usp.get('mode') || (usp.get('demo') === '1' ? 'sim' : null);
+    let saved = 'sim';
+    try { saved = localStorage.getItem('footbath.mode') || 'sim'; } catch (e) { }
+    const mode = param === 'live' || param === 'sim' ? param : saved;
+    connect();
+    setMode(mode, false);
+    syncRouteText();
+    if (!D.saved.length) slog('BOOT: no route in EEPROM, press REC to teach one');
+  })();
+})();
+</script>
+</body>
+</html>

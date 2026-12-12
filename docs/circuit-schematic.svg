@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1400" viewBox="0 0 1900 1400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">
+<rect width="1900" height="1400" fill="#fdfdfd"/>
+<rect x="22" y="22" width="1856" height="1356" rx="4" fill="none" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="48" y="64" font-size="24" fill="#111" text-anchor="start" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">智能洗脚桶 · 电路原理图</text>
+<text x="48" y="88" font-size="10.5" fill="#666" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">依据 Wokwi diagram.json 绘制 · 22 个元件 / 56 条连线 · 导线连接，节点处打点</text>
+<text x="1852" y="56" font-size="10" fill="#888" text-anchor="end" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">图号  FBT-ESP32-01</text>
+<text x="1852" y="74" font-size="10" fill="#888" text-anchor="end" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">版本  B</text>
+<text x="1852" y="92" font-size="10" fill="#888" text-anchor="end" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">2026-12</text>
+<rect x="640" y="200" width="230" height="860" rx="8" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="652" y="226" font-size="17" fill="#111" text-anchor="start" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">ESP32</text>
+<text x="652" y="244" font-size="10" fill="#666" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">DevKit V1 · WROOM-32</text>
+<line x1="650" y1="254" x2="860" y2="254" stroke="#ddd" stroke-width="1" stroke-linecap="round"/>
+<line x1="640" y1="250" x2="624" y2="250" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="652" y="254" font-size="10.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D19</text>
+<line x1="640" y1="300" x2="624" y2="300" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="652" y="304" font-size="10.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D18</text>
+<line x1="640" y1="400" x2="624" y2="400" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="652" y="404" font-size="10.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D17</text>
+<line x1="640" y1="450" x2="624" y2="450" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="652" y="454" font-size="10.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D16</text>
+<line x1="640" y1="560" x2="624" y2="560" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="652" y="564" font-size="10.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D32</text>
+<line x1="640" y1="630" x2="624" y2="630" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="652" y="634" font-size="10.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D33</text>
+<line x1="640" y1="700" x2="624" y2="700" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="652" y="704" font-size="10.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D4</text>
+<line x1="640" y1="770" x2="624" y2="770" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="652" y="774" font-size="10.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D5</text>
+<line x1="870" y1="250" x2="886" y2="250" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="858" y="254" font-size="10.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D21</text>
+<line x1="870" y1="300" x2="886" y2="300" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="858" y="304" font-size="10.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D22</text>
+<line x1="870" y1="360" x2="886" y2="360" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="858" y="364" font-size="10.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D23</text>
+<line x1="870" y1="800" x2="886" y2="800" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="858" y="804" font-size="10.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D25</text>
+<line x1="870" y1="830" x2="886" y2="830" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="858" y="834" font-size="10.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D26</text>
+<line x1="870" y1="860" x2="886" y2="860" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="858" y="864" font-size="10.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D27</text>
+<line x1="870" y1="1000" x2="886" y2="1000" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="858" y="1004" font-size="10.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D14</text>
+<line x1="870" y1="1030" x2="886" y2="1030" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="858" y="1034" font-size="10.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">D13</text>
+<line x1="695" y1="200" x2="695" y2="184" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M689.5,190 L695,182 L700.5,190" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="695" y="175" font-size="9" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">3V3</text>
+<line x1="815" y1="200" x2="815" y2="184" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M809.5,190 L815,182 L820.5,190" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="815" y="175" font-size="9" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">VIN</text>
+<line x1="755" y1="1060" x2="755" y2="1070" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="742" y1="1070" x2="768" y2="1070" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="747" y1="1076" x2="763" y2="1076" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="752" y1="1082" x2="758" y2="1082" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="774" y="1078" font-size="9" fill="#8a8a8a" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">GND</text>
+<rect x="70" y="200" width="290" height="140" rx="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="82" y="224" font-size="13" fill="#111" text-anchor="start" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">KY-040 左</text>
+<text x="82" y="241" font-size="9.5" fill="#666" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">左旋钮 · 手推编码器</text>
+<text x="348" y="330" font-size="9" fill="#bbb" text-anchor="end" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">KY-040</text>
+<rect x="70" y="350" width="290" height="140" rx="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="82" y="374" font-size="13" fill="#111" text-anchor="start" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">KY-040 右</text>
+<text x="82" y="391" font-size="9.5" fill="#666" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">右旋钮</text>
+<text x="348" y="480" font-size="9" fill="#bbb" text-anchor="end" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">KY-040</text>
+<line x1="360" y1="250" x2="372" y2="250" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="348" y="254" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">CLK</text>
+<text x="380" y="244" font-size="9" fill="#1b1b1b" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif"></text>
+<line x1="360" y1="300" x2="372" y2="300" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="348" y="304" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">DT</text>
+<text x="380" y="294" font-size="9" fill="#1b1b1b" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif"></text>
+<path d="M372,250 L624,250" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372,300 L624,300" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="70" y1="238" x2="54" y2="238" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<text x="50" y="242" font-size="9" fill="#b91c1c" text-anchor="end" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">3V3</text>
+<line x1="70" y1="312" x2="54" y2="312" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<text x="50" y="316" font-size="9" fill="#1b1b1b" text-anchor="end" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">GND</text>
+<line x1="360" y1="400" x2="372" y2="400" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="348" y="404" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">CLK</text>
+<text x="380" y="394" font-size="9" fill="#1b1b1b" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif"></text>
+<line x1="360" y1="450" x2="372" y2="450" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="348" y="454" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">DT</text>
+<text x="380" y="444" font-size="9" fill="#1b1b1b" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif"></text>
+<path d="M372,400 L624,400" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372,450 L624,450" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="70" y1="388" x2="54" y2="388" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<text x="50" y="392" font-size="9" fill="#b91c1c" text-anchor="end" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">3V3</text>
+<line x1="70" y1="462" x2="54" y2="462" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<text x="50" y="466" font-size="9" fill="#1b1b1b" text-anchor="end" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">GND</text>
+<text x="48" y="520" font-size="9.5" fill="#8a8a8a" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">编码器：CLK 接中断脚、DT 判方向；手推时每格 1 个计数</text>
+<line x1="90" y1="560" x2="102" y2="560" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="138" y1="560" x2="150" y2="560" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="104" cy="560" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="136" cy="560" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="98" y1="549" x2="142" y2="549" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="120" y1="549" x2="120" y2="539" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="120" y="533" font-size="9.5" fill="#1b1b1b" text-anchor="middle" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">REC</text>
+<line x1="90" y1="560" x2="78" y2="560" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="78" y1="560" x2="78" y2="568" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="66" y1="568" x2="90" y2="568" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="71" y1="574" x2="85" y2="574" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="76" y1="580" x2="80" y2="580" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="150" y1="560" x2="162" y2="560" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M162,560 L624,560" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="90" y1="630" x2="102" y2="630" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="138" y1="630" x2="150" y2="630" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="104" cy="630" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="136" cy="630" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="98" y1="619" x2="142" y2="619" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="120" y1="619" x2="120" y2="609" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="120" y="603" font-size="9.5" fill="#1b1b1b" text-anchor="middle" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">PLAY</text>
+<line x1="90" y1="630" x2="78" y2="630" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="78" y1="630" x2="78" y2="638" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="66" y1="638" x2="90" y2="638" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="71" y1="644" x2="85" y2="644" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="76" y1="650" x2="80" y2="650" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="150" y1="630" x2="162" y2="630" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M162,630 L624,630" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="90" y1="700" x2="102" y2="700" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="138" y1="700" x2="150" y2="700" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="104" cy="700" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="136" cy="700" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="98" y1="689" x2="142" y2="689" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="120" y1="689" x2="120" y2="679" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="120" y="673" font-size="9.5" fill="#1b1b1b" text-anchor="middle" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">TEMP −</text>
+<line x1="90" y1="700" x2="78" y2="700" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="78" y1="700" x2="78" y2="708" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="66" y1="708" x2="90" y2="708" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="71" y1="714" x2="85" y2="714" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="76" y1="720" x2="80" y2="720" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="150" y1="700" x2="162" y2="700" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M162,700 L624,700" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="90" y1="770" x2="102" y2="770" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="138" y1="770" x2="150" y2="770" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="104" cy="770" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="136" cy="770" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="98" y1="759" x2="142" y2="759" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="120" y1="759" x2="120" y2="749" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="120" y="743" font-size="9.5" fill="#1b1b1b" text-anchor="middle" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">TEMP +</text>
+<line x1="90" y1="770" x2="78" y2="770" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="78" y1="770" x2="78" y2="778" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="66" y1="778" x2="90" y2="778" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="71" y1="784" x2="85" y2="784" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="76" y1="790" x2="80" y2="790" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="150" y1="770" x2="162" y2="770" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M162,770 L624,770" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1000" y="200" width="340" height="140" rx="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="1012" y="224" font-size="13" fill="#111" text-anchor="start" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">LCD 20×4</text>
+<text x="1012" y="241" font-size="9.5" fill="#666" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">I2C 字符屏 · PCF8574 转接</text>
+<text x="1328" y="330" font-size="9" fill="#bbb" text-anchor="end" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">0x27</text>
+<line x1="1080" y1="200" x2="1080" y2="184" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M1074.5,190 L1080,182 L1085.5,190" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1080" y="175" font-size="9" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">VIN</text>
+<line x1="1200" y1="200" x2="1200" y2="184" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1188" y1="184" x2="1212" y2="184" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1193" y1="178" x2="1207" y2="178" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1197" y1="172" x2="1203" y2="172" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1218" y="182" font-size="9" fill="#8a8a8a" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">GND</text>
+<rect x="1000" y="380" width="340" height="150" rx="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="1012" y="404" font-size="13" fill="#111" text-anchor="start" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">水温模型</text>
+<text x="1012" y="421" font-size="9.5" fill="#666" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">自定义芯片 · 热模型 + I2C 传感器</text>
+<text x="1328" y="520" font-size="9" fill="#bbb" text-anchor="end" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">0x48</text>
+<line x1="1080" y1="380" x2="1080" y2="364" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M1074.5,370 L1080,362 L1085.5,370" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1080" y="355" font-size="9" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">3V3</text>
+<line x1="1240" y1="380" x2="1240" y2="364" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1228" y1="364" x2="1252" y2="364" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1233" y1="358" x2="1247" y2="358" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1237" y1="352" x2="1243" y2="352" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1258" y="362" font-size="9" fill="#8a8a8a" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">GND</text>
+<path d="M886,250 L984,250" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M886,300 L984,300" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="960" cy="250" r="3.2" fill="#1b1b1b"/>
+<path d="M960,250 L960,430 L984,430" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="930" cy="300" r="3.2" fill="#1b1b1b"/>
+<path d="M930,300 L930,480 L984,480" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1000" y1="250" x2="1012" y2="250" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1024" y="254" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">SDA</text>
+<line x1="1000" y1="300" x2="1012" y2="300" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1024" y="304" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">SCL</text>
+<line x1="1000" y1="430" x2="1012" y2="430" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1024" y="434" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">SDA</text>
+<line x1="1000" y1="480" x2="1012" y2="480" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1024" y="484" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">SCL</text>
+<rect x="1000" y="560" width="280" height="160" rx="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="1012" y="582" font-size="12" fill="#111" text-anchor="start" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">继电器模块</text>
+<text x="1012" y="598" font-size="9" fill="#999" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">5V · 1 路常开</text>
+<rect x="1050" y="626" width="44" height="58" rx="2" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/>
+<text x="1072" y="660" font-size="13" fill="#1b1b1b" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">K</text>
+<line x1="1072" y1="626" x2="1072" y2="560" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1072" y1="684" x2="1072" y2="720" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1072" y1="560" x2="1072" y2="544" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M1066.5,550 L1072,542 L1077.5,550" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1072" y="535" font-size="9" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">VIN</text>
+<line x1="1072" y1="720" x2="1072" y2="730" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1059" y1="730" x2="1085" y2="730" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1064" y1="736" x2="1080" y2="736" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1069" y1="742" x2="1075" y2="742" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1091" y="738" font-size="9" fill="#8a8a8a" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">GND</text>
+<line x1="1096" y1="656" x2="1128" y2="656" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="1130" cy="656" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.4"/>
+<line x1="1132" y1="654" x2="1166" y2="620" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1168" cy="618" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.4"/>
+<line x1="1168" y1="618" x2="1168" y2="560" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1168" y="530" font-size="9" fill="#333" text-anchor="middle" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">NO</text>
+<line x1="1098" y1="640" x2="1124" y2="640" stroke="#bbb" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="1168" y1="560" x2="1168" y2="544" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M1162.5,550 L1168,542 L1173.5,550" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1168" y="535" font-size="9" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">VIN</text>
+<path d="M886,360 L890,360 L890,656 L1000,656" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1012" y="660" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">IN</text>
+<line x1="1280" y1="656" x2="1660" y2="656" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="1660" cy="656" r="3.2" fill="#1b1b1b"/>
+<path d="M1660,656 L1660,450 L1340,450" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1348" y="444" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">HEAT</text>
+<line x1="1340" y1="450" x2="1352" y2="450" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1660,656 L1660,684" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1660" y1="684" x2="1660" y2="694" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1651,694 L1669,694 L1660,708 Z" fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1651" y1="708" x2="1669" y2="708" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1660" y1="708" x2="1660" y2="718" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1671,698 L1678,692 M1676,699 L1681,694" fill="none" stroke="#0f766e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1686" y="702" font-size="9" fill="#0f766e" text-anchor="start" font-weight="600" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">LED 加热指示</text>
+<path d="M1660,718 L1660,736" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1660" y1="736" x2="1660" y2="749.0" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="1652" y="749.0" width="16" height="28" rx="1" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/>
+<line x1="1660" y1="777.0" x2="1660" y2="790" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1675" y="767.0" font-size="9.5" fill="#1b1b1b" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">330Ω</text>
+<path d="M1660,790 L1660,808" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1660" y1="808" x2="1660" y2="818" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1647" y1="818" x2="1673" y2="818" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1652" y1="824" x2="1668" y2="824" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1657" y1="830" x2="1663" y2="830" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1679" y="826" font-size="9" fill="#8a8a8a" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">GND</text>
+<rect x="1000" y="760" width="230" height="140" rx="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="1012" y="782" font-size="12.5" fill="#111" text-anchor="start" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">A4988 #1</text>
+<text x="1012" y="798" font-size="9.5" fill="#666" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">左轮 · 全步</text>
+<text x="1218" y="782" font-size="9" fill="#bbb" text-anchor="end" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">A4988</text>
+<rect x="1000" y="960" width="230" height="140" rx="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="1012" y="982" font-size="12.5" fill="#111" text-anchor="start" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">A4988 #2</text>
+<text x="1012" y="998" font-size="9.5" fill="#666" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">右轮 · 全步</text>
+<text x="1218" y="982" font-size="9" fill="#bbb" text-anchor="end" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">A4988</text>
+<line x1="1000" y1="800" x2="988" y2="800" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1012" y="804" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">STEP</text>
+<line x1="1000" y1="830" x2="988" y2="830" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1012" y="834" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">DIR</text>
+<line x1="1000" y1="860" x2="988" y2="860" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1012" y="864" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">EN</text>
+<line x1="1100" y1="760" x2="1100" y2="744" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M1094.5,750 L1100,742 L1105.5,750" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1100" y="735" font-size="9" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">3V3</text>
+<line x1="1100" y1="920" x2="1100" y2="930" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1087" y1="930" x2="1113" y2="930" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1092" y1="936" x2="1108" y2="936" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1097" y1="942" x2="1103" y2="942" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1119" y="938" font-size="9" fill="#8a8a8a" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">GND</text>
+<line x1="1000" y1="1000" x2="988" y2="1000" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1012" y="1004" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">STEP</text>
+<line x1="1000" y1="1030" x2="988" y2="1030" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1012" y="1034" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">DIR</text>
+<line x1="1000" y1="1060" x2="988" y2="1060" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1012" y="1064" font-size="9.5" fill="#333" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">EN</text>
+<line x1="1100" y1="960" x2="1100" y2="944" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M1094.5,950 L1100,942 L1105.5,950" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1100" y="935" font-size="9" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">3V3</text>
+<line x1="1100" y1="1120" x2="1100" y2="1130" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1087" y1="1130" x2="1113" y2="1130" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1092" y1="1136" x2="1108" y2="1136" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1097" y1="1142" x2="1103" y2="1142" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1119" y="1138" font-size="9" fill="#8a8a8a" text-anchor="start" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">GND</text>
+<line x1="1230" y1="790" x2="1242" y2="790" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1218" y="794" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">1A</text>
+<line x1="1230" y1="820" x2="1242" y2="820" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1218" y="824" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">1B</text>
+<line x1="1230" y1="850" x2="1242" y2="850" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1218" y="854" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">2A</text>
+<line x1="1230" y1="880" x2="1242" y2="880" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1218" y="884" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">2B</text>
+<line x1="1230" y1="990" x2="1242" y2="990" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1218" y="994" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">1A</text>
+<line x1="1230" y1="1020" x2="1242" y2="1020" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1218" y="1024" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">1B</text>
+<line x1="1230" y1="1050" x2="1242" y2="1050" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1218" y="1054" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">2A</text>
+<line x1="1230" y1="1080" x2="1242" y2="1080" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1218" y="1084" font-size="9.5" fill="#333" text-anchor="end" font-weight="600" font-family="Consolas,'Cascadia Mono',monospace">2B</text>
+<path d="M886,800 L988,800" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M886,830 L988,830" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M886,860 L988,860" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M886,1000 L988,1000" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M886,1030 L988,1030" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="940" cy="860" r="3.2" fill="#1b1b1b"/>
+<path d="M940,860 L940,1060 L988,1060" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1530" cy="835" r="60" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/>
+<text x="1530" y="842" font-size="17" fill="#1b1b1b" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">M</text>
+<path d="M1517,806 a 31 31 0 0 1 26 0" fill="none" stroke="#8a8a8a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1517,864 a 31 31 0 0 0 26 0" fill="none" stroke="#8a8a8a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1530" y="917" font-size="9.5" fill="#333" text-anchor="middle" font-weight="600" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">步进电机</text>
+<path d="M1242,790 L1470,790" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1242,820 L1470,820" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1242,850 L1470,850" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1242,880 L1470,880" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1530" cy="1035" r="60" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/>
+<text x="1530" y="1042" font-size="17" fill="#1b1b1b" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono',monospace">M</text>
+<path d="M1517,1006 a 31 31 0 0 1 26 0" fill="none" stroke="#8a8a8a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1517,1064 a 31 31 0 0 0 26 0" fill="none" stroke="#8a8a8a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1530" y="1117" font-size="9.5" fill="#333" text-anchor="middle" font-weight="600" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">步进电机</text>
+<path d="M1242,990 L1470,990" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1242,1020 L1470,1020" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1242,1050 L1470,1050" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1242,1080 L1470,1080" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="70" y="900" width="470" height="190" rx="4" fill="#fafafa" stroke="#e2e2e2" stroke-width="1"/>
+<text x="86" y="926" font-size="11" fill="#333" text-anchor="start" font-weight="700" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">图例</text>
+<line x1="86" y1="956" x2="86" y2="940" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M80.5,946 L86,938 L91.5,946" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102" y="950" font-size="9.5" fill="#555" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">电源（VIN 5V / 3V3）</text>
+<line x1="86" y1="980" x2="86" y2="990" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="73" y1="990" x2="99" y2="990" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="78" y1="996" x2="94" y2="996" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="83" y1="1002" x2="89" y2="1002" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round"/>
+<text x="102" y="994" font-size="9.5" fill="#555" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">地 GND</text>
+<line x1="86" y1="1024" x2="86" y2="1036" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="86" y1="1046" x2="86" y2="1058" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="102" y="1044" font-size="9.5" fill="#555" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">虚线 = 机械耦合（线圈 → 触点）</text>
+<rect x="370" y="942" width="28" height="14" rx="1" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/>
+<line x1="370" y1="949" x2="358" y2="949" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="398" y1="949" x2="410" y2="949" stroke="#1b1b1b" stroke-width="1.5" stroke-linecap="round"/>
+<text x="418" y="953" font-size="9.5" fill="#555" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">电阻 330Ω</text>
+<text x="102" y="1080" font-size="9" fill="#777" text-anchor="start" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">黑点 = 导线连接节点（不打点表示只是交叉，不相连）</text>
+<text x="1852" y="1310" font-size="9.5" fill="#999" text-anchor="end" font-weight="400" font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">电气连接均按 diagram.json 绘制；另有 TX0/RX0 两条接 Wokwi 虚拟串口监视器，图中未画。</text>
+</svg>
